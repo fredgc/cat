@@ -585,4 +585,108 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get websiteButton => 'www.gchouse.org';
+
+  @override
+  String get showAutoPlayTitle => 'Rodyti automatinio paleidimo mygtuką';
+
+  @override
+  String get showAutoPlaySubtitle =>
+      'Rodyti automatinio pristatymo perjungiklį be rankų';
+
+  @override
+  String get autoPlayLabel => 'Auto-Play';
+
+  @override
+  String get autoPlayPauseLabel => 'Pauzė';
+
+  @override
+  String get autoPlayTooltip => 'Perjungti automatinį pristatymą';
+
+  @override
+  String autoPlayStartingIn(int seconds) {
+    return 'Auto-Play po $seconds s';
+  }
+
+  @override
+  String get stage1AutoInstruction1 =>
+      'Kompiuterinės tomografijos apžvalga ir kaip rentgeno tiesiniai integralai užkoduoja vidinę struktūrą.';
+
+  @override
+  String get stage2AutoInstruction1 =>
+      '1 žingsnis iš 3: Taškas (r, θ) sinogramoje parodo atitinkamą tiesę x·cos(θ) + y·sin(θ) = r ir jos normalę.';
+
+  @override
+  String get stage2AutoInstruction2 =>
+      '2 žingsnis iš 3: Keičiant radialinį atstumą r (nuo -1 iki 1), tiesė slenka objekto erdvėje.';
+
+  @override
+  String get stage2AutoInstruction3 =>
+      '3 žingsnis iš 3: Keičiant kampą θ (nuo 0 iki 2π), tiesė sukasi objekto erdvėje.';
+
+  @override
+  String get stage3AutoInstruction1 =>
+      '1 žingsnis iš 3: Judinant tašką (x, y) objekto erdvėje, sinogramoje brėžiama kintanti sinusoidė.';
+
+  @override
+  String get stage3AutoInstruction2 =>
+      '2 žingsnis iš 3: Pastovus kampas θ rodo lygiagrečių rentgeno spindulių šeimą visiems r.';
+
+  @override
+  String get stage3AutoInstruction3 =>
+      '3 žingsnis iš 3: Pastovus atstumas r rodo tieses, liečiančias |r| spindulio apskritimą.';
+
+  @override
+  String get stage4AutoInstruction1 =>
+      '1 žingsnis iš 2: Raudono fantomo disko judėjimas objekto erdvėje keičia vidinio objekto padėtį.';
+
+  @override
+  String get stage4AutoInstruction2 =>
+      '2 žingsnis iš 2: Stebėkite, kaip fantomui judant kinta 2D sinogramos šešėlio amplitudė ir fazė.';
+
+  @override
+  String get stage5AutoInstruction1 =>
+      '1 žingsnis iš 4: Judinant zondą į fantomo diską ir iš jo, atgalinės projekcijos integralas viduje išauga, o išorėje sumažėja.';
+
+  @override
+  String get stage5AutoInstruction2 =>
+      '2 žingsnis iš 4: Slenkant vieną rentgeno spindulį sinogramoje parodoma sugertis išilgai to spindulio.';
+
+  @override
+  String get stage5AutoInstruction3 =>
+      '3 žingsnis iš 4: Lygiagrečių spindulių šeima esant fiksuotam kampui θ brėžia 1D projekcijos profilį (žydra kreivė).';
+
+  @override
+  String get stage5AutoInstruction4 =>
+      '4 žingsnis iš 4: Sukant lygiagrečių spindulių šeimą per visus kampus θ animuojamas 1D profilis.';
+
+  @override
+  String get stage6AutoInstruction1 =>
+      '1 žingsnis iš 3: Oranžinė kreivė rodo filtruotą projekciją su neigiamais šoniniais sparnais, panaikinančiais suliejimą.';
+
+  @override
+  String get stage6AutoInstruction2 =>
+      '2 žingsnis iš 3: Sukant filtruotas projekcijas per visus kampus θ matomas kraštų paryškinimas.';
+
+  @override
+  String get stage6AutoInstruction3 =>
+      '3 žingsnis iš 3: Filtruota atgalinė projekcija tiksliai atkuria ≈ 1,0 viduje ir ≈ 0,0 išorėje.';
+
+  @override
+  String get stage7AutoInstruction1 =>
+      '1 žingsnis iš 3: Pridedami keli fantomo diskai parodo sudėtingų vidinių scenų kūrimą.';
+
+  @override
+  String get stage7AutoInstruction2 =>
+      '2 žingsnis iš 3: Judinant diską matoma, kaip kiekvieno disko sinusoidinė juosta tiesiškai sudedama sinogramoje.';
+
+  @override
+  String get stage7AutoInstruction3 =>
+      '3 žingsnis iš 3: Filtruota atgalinė projekcija atkuria kiekvieno disko vidinį tankį.';
+
+  @override
+  String get readAloudTitle => 'Skaityti tekstą balsu';
+
+  @override
+  String get readAloudSubtitle =>
+      'Naudoti įrenginio kalbos sintezę etapų ir žingsnių aprašymams';
 }

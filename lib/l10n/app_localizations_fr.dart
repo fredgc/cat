@@ -587,4 +587,109 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get websiteButton => 'www.gchouse.org';
+
+  @override
+  String get showAutoPlayTitle => 'Afficher le bouton Lecture auto';
+
+  @override
+  String get showAutoPlaySubtitle =>
+      'Afficher un bouton pour la présentation animée mains libres';
+
+  @override
+  String get autoPlayLabel => 'Lecture auto';
+
+  @override
+  String get autoPlayPauseLabel => 'Pause';
+
+  @override
+  String get autoPlayTooltip =>
+      'Activer ou mettre en pause la présentation automatique';
+
+  @override
+  String autoPlayStartingIn(int seconds) {
+    return 'Lecture auto dans $seconds s';
+  }
+
+  @override
+  String get stage1AutoInstruction1 =>
+      'Aperçu de la tomodensitométrie et de la manière dont les intégrales de rayons X encodent la structure interne.';
+
+  @override
+  String get stage2AutoInstruction1 =>
+      'Étape 1 sur 3 : La sélection d\'un point (r, θ) du sinogramme affiche la droite x·cos(θ) + y·sin(θ) = r et sa normale.';
+
+  @override
+  String get stage2AutoInstruction2 =>
+      'Étape 2 sur 3 : Le balayage de la distance radiale r (-1 à 1) translate la droite dans l\'espace objet.';
+
+  @override
+  String get stage2AutoInstruction3 =>
+      'Étape 3 sur 3 : Le balayage de l\'angle θ (0 à 2π) fait pivoter la droite dans l\'espace objet.';
+
+  @override
+  String get stage3AutoInstruction1 =>
+      'Étape 1 sur 3 : Le déplacement du point sonde (x, y) trace sa courbe sinusoïdale duale dans le sinogramme.';
+
+  @override
+  String get stage3AutoInstruction2 =>
+      'Étape 2 sur 3 : Le balayage à angle constant θ affiche une famille de rayons X parallèles sur tout r.';
+
+  @override
+  String get stage3AutoInstruction3 =>
+      'Étape 3 sur 3 : Le balayage à distance radiale constante r affiche les droites tangentes au cercle de rayon |r|.';
+
+  @override
+  String get stage4AutoInstruction1 =>
+      'Étape 1 sur 2 : Le déplacement du disque fantôme rouge repositionne l\'objet dans l\'espace objet.';
+
+  @override
+  String get stage4AutoInstruction2 =>
+      'Étape 2 sur 2 : Observez l\'ombre 2D du sinogramme varier en amplitude et en phase avec le fantôme.';
+
+  @override
+  String get stage5AutoInstruction1 =>
+      'Étape 1 sur 4 : Le déplacement de la sonde dans et hors du disque montre la hausse et la baisse de l\'intégrale de rétroprojection.';
+
+  @override
+  String get stage5AutoInstruction2 =>
+      'Étape 2 sur 4 : Le balayage d\'un rayon X unique dans le sinogramme met en évidence l\'absorption le long de ce rayon.';
+
+  @override
+  String get stage5AutoInstruction3 =>
+      'Étape 3 sur 4 : Une famille parallèle de rayons X à angle fixe θ trace le profil de projection 1D (courbe cyan).';
+
+  @override
+  String get stage5AutoInstruction4 =>
+      'Étape 4 sur 4 : Le balayage de la famille parallèle sur tous les angles θ anime le profil 1D en direct.';
+
+  @override
+  String get stage6AutoInstruction1 =>
+      'Étape 1 sur 3 : La courbe orange montre la projection filtrée avec des lobes négatifs qui annulent le flou.';
+
+  @override
+  String get stage6AutoInstruction2 =>
+      'Étape 2 sur 3 : Le balayage des projections filtrées sur tous les angles θ suit les contours du fantôme.';
+
+  @override
+  String get stage6AutoInstruction3 =>
+      'Étape 3 sur 3 : La rétroprojection filtrée reconstruit ≈ 1,0 à l\'intérieur du fantôme et ≈ 0,0 à l\'extérieur.';
+
+  @override
+  String get stage7AutoInstruction1 =>
+      'Étape 1 sur 3 : L\'ajout de plusieurs disques fantômes illustre la construction de scènes internes complexes.';
+
+  @override
+  String get stage7AutoInstruction2 =>
+      'Étape 2 sur 3 : Le déplacement d\'un disque montre comment chaque bande sinusoïdale s\'additionne linéairement.';
+
+  @override
+  String get stage7AutoInstruction3 =>
+      'Étape 3 sur 3 : La rétroprojection filtrée reconstruit la densité interne de chaque disque.';
+
+  @override
+  String get readAloudTitle => 'Lire la narration à voix haute';
+
+  @override
+  String get readAloudSubtitle =>
+      'Utiliser la synthèse vocale de l\'appareil pour lire les étapes';
 }

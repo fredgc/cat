@@ -565,4 +565,106 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get websiteButton => 'www.gchouse.org';
+
+  @override
+  String get showAutoPlayTitle => '自動再生ボタンを表示';
+
+  @override
+  String get showAutoPlaySubtitle => 'ハンズフリーの自動プレゼンテーション切替ボタンを表示します';
+
+  @override
+  String get autoPlayLabel => '自動再生';
+
+  @override
+  String get autoPlayPauseLabel => '一時停止';
+
+  @override
+  String get autoPlayTooltip => 'ハンズフリー自動再生を切り替え';
+
+  @override
+  String autoPlayStartingIn(int seconds) {
+    return '$seconds秒後に自動再生';
+  }
+
+  @override
+  String get stage1AutoInstruction1 =>
+      'コンピュータ断層撮影（CATスキャン）の概要と、X線線積分が内部構造を記録する仕組みです。';
+
+  @override
+  String get stage2AutoInstruction1 =>
+      'ステップ 1/3: サイノグラム上の点 (r, θ) を選ぶと、対応する直線 x·cos(θ) + y·sin(θ) = r と法線が表示されます。';
+
+  @override
+  String get stage2AutoInstruction2 =>
+      'ステップ 2/3: サイノグラムで径方向距離 r（-1〜1）を掃引すると、物体空間の直線が平行移動します。';
+
+  @override
+  String get stage2AutoInstruction3 =>
+      'ステップ 3/3: サイノグラムで角度 θ（0〜2π）を掃引すると、物体空間の直線が回転します。';
+
+  @override
+  String get stage3AutoInstruction1 =>
+      'ステップ 1/3: 物体空間でプローブ点 (x, y) を動かすと、サイノグラム上の正弦波曲線が変化します。';
+
+  @override
+  String get stage3AutoInstruction2 =>
+      'ステップ 2/3: 一定角度 θ を掃引すると、すべての r にわたる平行X線群が表示されます。';
+
+  @override
+  String get stage3AutoInstruction3 =>
+      'ステップ 3/3: 一定距離 r を掃引すると、半径 |r| の同心円に接する直線群が表示されます。';
+
+  @override
+  String get stage4AutoInstruction1 =>
+      'ステップ 1/2: 物体空間で赤いファントム円盤を移動して内部物体を配置変更します。';
+
+  @override
+  String get stage4AutoInstruction2 =>
+      'ステップ 2/2: ファントムの移動に合わせて2Dサイノグラムの影の振幅と位相が変化します。';
+
+  @override
+  String get stage5AutoInstruction1 =>
+      'ステップ 1/4: プローブ点をファントム内外へ動かすと、逆投影積分が内部で増加し外部で減少します。';
+
+  @override
+  String get stage5AutoInstruction2 =>
+      'ステップ 2/4: 単一X線をサイノグラム上で掃引すると、その経路上の吸収強度が示されます。';
+
+  @override
+  String get stage5AutoInstruction3 =>
+      'ステップ 3/4: 固定角度 θ の平行X線群を表示すると、1D投影プロファイル（シアン曲線）が描かれます。';
+
+  @override
+  String get stage5AutoInstruction4 =>
+      'ステップ 4/4: 平行X線群を全角度 θ で掃引すると、1D投影プロファイルが連続変化します。';
+
+  @override
+  String get stage6AutoInstruction1 =>
+      'ステップ 1/3: オレンジの曲線は、ぼけを打ち消す負のサイドローブを持つランプフィルタ処理済み投影です。';
+
+  @override
+  String get stage6AutoInstruction2 =>
+      'ステップ 2/3: フィルタ処理済み投影を全角度 θ で掃引すると、エッジ強調がファントムに追従します。';
+
+  @override
+  String get stage6AutoInstruction3 =>
+      'ステップ 3/3: ファントム内外を調べると、フィルタ逆投影が内部 ≈ 1.0、外部 ≈ 0.0 を正確に再構成します。';
+
+  @override
+  String get stage7AutoInstruction1 =>
+      'ステップ 1/3: 複数のファントム円盤を追加して、複雑な内部シーンの構成を示します。';
+
+  @override
+  String get stage7AutoInstruction2 =>
+      'ステップ 2/3: 円盤を動かすと、各円盤の正弦波帯がサイノグラム上で線形に加算されます。';
+
+  @override
+  String get stage7AutoInstruction3 =>
+      'ステップ 3/3: フィルタ逆投影で複数ファントムの各内部密度を再構成します。';
+
+  @override
+  String get readAloudTitle => 'ナレーションを読み上げる';
+
+  @override
+  String get readAloudSubtitle => '端末の音声読み上げでステージとステップの説明を再生します';
 }

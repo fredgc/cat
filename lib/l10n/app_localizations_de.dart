@@ -586,4 +586,108 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get websiteButton => 'www.gchouse.org';
+
+  @override
+  String get showAutoPlayTitle => 'Auto-Play-Schaltfläche anzeigen';
+
+  @override
+  String get showAutoPlaySubtitle =>
+      'Auto-Play-Umschalter für automatische Präsentation anzeigen';
+
+  @override
+  String get autoPlayLabel => 'Auto-Play';
+
+  @override
+  String get autoPlayPauseLabel => 'Pause';
+
+  @override
+  String get autoPlayTooltip => 'Automatische Präsentation umschalten';
+
+  @override
+  String autoPlayStartingIn(int seconds) {
+    return 'Auto-Play in $seconds s';
+  }
+
+  @override
+  String get stage1AutoInstruction1 =>
+      'Überblick über die Computertomographie und wie Röntgen-Linienintegrale innere Strukturen kodieren.';
+
+  @override
+  String get stage2AutoInstruction1 =>
+      'Schritt 1 von 3: Die Auswahl eines Punktes (r, θ) im Sinogramm zeigt die zugehörige Gerade x·cos(θ) + y·sin(θ) = r und ihre Normale.';
+
+  @override
+  String get stage2AutoInstruction2 =>
+      'Schritt 2 von 3: Das Durchlaufen des radialen Abstands r (-1 bis 1) verschiebt die Gerade im Objektraum.';
+
+  @override
+  String get stage2AutoInstruction3 =>
+      'Schritt 3 von 3: Das Durchlaufen des Winkels θ (0 bis 2π) dreht die Gerade im Objektraum.';
+
+  @override
+  String get stage3AutoInstruction1 =>
+      'Schritt 1 von 3: Das Bewegen des Prüfpunkts (x, y) im Objektraum zeichnet seine wechselnde Sinuskurve im Sinogramm.';
+
+  @override
+  String get stage3AutoInstruction2 =>
+      'Schritt 2 von 3: Ein konstanter Winkel θ zeigt eine Schar paralleler Röntgenstrahlen über alle r.';
+
+  @override
+  String get stage3AutoInstruction3 =>
+      'Schritt 3 von 3: Ein konstanter Abstand r zeigt Geraden tangential zu einem konzentrischen Kreis mit Radius |r|.';
+
+  @override
+  String get stage4AutoInstruction1 =>
+      'Schritt 1 von 2: Das Verschieben der roten Phantomscheibe im Objektraum ändert die Position des inneren Objekts.';
+
+  @override
+  String get stage4AutoInstruction2 =>
+      'Schritt 2 von 2: Beobachten Sie, wie sich Amplitude und Phase des 2D-Sinogrammschattens mit dem Phantom verschieben.';
+
+  @override
+  String get stage5AutoInstruction1 =>
+      'Schritt 1 von 4: Das Bewegen des Prüfpunkts in die Phantomscheibe hinein und hinaus zeigt den Anstieg und Abfall des Rückprojektionsintegrals.';
+
+  @override
+  String get stage5AutoInstruction2 =>
+      'Schritt 2 von 4: Das Durchlaufen eines einzelnen Röntgenstrahls im Sinogramm hebt die Absorption entlang dieses Strahls hervor.';
+
+  @override
+  String get stage5AutoInstruction3 =>
+      'Schritt 3 von 4: Eine parallele Röntgenschar bei festem Winkel θ zeichnet das 1D-Projektionsprofil (cyanfarbene Kurve).';
+
+  @override
+  String get stage5AutoInstruction4 =>
+      'Schritt 4 von 4: Das Schwenken der parallelen Röntgenschar über alle Winkel θ animiert das 1D-Projektionsprofil live.';
+
+  @override
+  String get stage6AutoInstruction1 =>
+      'Schritt 1 von 3: Die orange Kurve zeigt die rampengefilterte Projektion mit scharfen negativen Nebenkeulen gegen Unschärfe.';
+
+  @override
+  String get stage6AutoInstruction2 =>
+      'Schritt 2 von 3: Das Schwenken der gefilterten Projektionen über alle Winkel θ zeigt, wie die Kantenschärfung dem Phantom folgt.';
+
+  @override
+  String get stage6AutoInstruction3 =>
+      'Schritt 3 von 3: Prüfpunkte innen und außen zeigen die gefilterte Rückprojektion mit ≈ 1,0 innen und ≈ 0,0 außen.';
+
+  @override
+  String get stage7AutoInstruction1 =>
+      'Schritt 1 von 3: Das Hinzufügen mehrerer Phantomscheiben zeigt den Aufbau komplexer innerer Szenen.';
+
+  @override
+  String get stage7AutoInstruction2 =>
+      'Schritt 2 von 3: Das Bewegen einer Phantomscheibe zeigt, wie sich die Sinusbänder im Sinogramm linear addieren.';
+
+  @override
+  String get stage7AutoInstruction3 =>
+      'Schritt 3 von 3: Die gefilterte Rückprojektion rekonstruiert die innere Dichte jeder einzelnen Scheibe.';
+
+  @override
+  String get readAloudTitle => 'Text vorlesen';
+
+  @override
+  String get readAloudSubtitle =>
+      'Sprachausgabe des Geräts für Stufen- und Schrittbeschreibungen verwenden';
 }

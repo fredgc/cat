@@ -17,6 +17,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n_extension.dart';
+import '../models/demo_choreographer.dart';
+import 'auto_crawl_scroll_view.dart';
 
 /// Target UI element or canvas region intended for the user's interaction.
 enum InstructionTarget {
@@ -286,6 +288,82 @@ class StageData {
         }
       default:
         return canonical;
+    }
+  }
+
+  /// Returns descriptive narration for hands-free Auto-Play / Android TV mode
+  /// explaining what the automated demonstration is doing instead of touch cues.
+  String autoInteractionHintFor({
+    BuildContext? context,
+    int stepIndex = 0,
+  }) {
+    final int safeStep = instructions.isEmpty
+        ? 0
+        : stepIndex.clamp(0, instructions.length - 1);
+    if (context == null) {
+      return interactionHintFor(isWide: true, stepIndex: safeStep);
+    }
+    final l10n = context.l10n;
+    switch (number) {
+      case 1:
+        return l10n.stage1AutoInstruction1;
+      case 2:
+        switch (safeStep) {
+          case 0:
+            return l10n.stage2AutoInstruction1;
+          case 1:
+            return l10n.stage2AutoInstruction2;
+          default:
+            return l10n.stage2AutoInstruction3;
+        }
+      case 3:
+        switch (safeStep) {
+          case 0:
+            return l10n.stage3AutoInstruction1;
+          case 1:
+            return l10n.stage3AutoInstruction2;
+          default:
+            return l10n.stage3AutoInstruction3;
+        }
+      case 4:
+        return safeStep == 0
+            ? l10n.stage4AutoInstruction1
+            : l10n.stage4AutoInstruction2;
+      case 5:
+        switch (safeStep) {
+          case 0:
+            return l10n.stage5AutoInstruction1;
+          case 1:
+            return l10n.stage5AutoInstruction2;
+          case 2:
+            return l10n.stage5AutoInstruction3;
+          default:
+            return l10n.stage5AutoInstruction4;
+        }
+      case 6:
+        switch (safeStep) {
+          case 0:
+            return l10n.stage6AutoInstruction1;
+          case 1:
+            return l10n.stage6AutoInstruction2;
+          default:
+            return l10n.stage6AutoInstruction3;
+        }
+      case 7:
+        switch (safeStep) {
+          case 0:
+            return l10n.stage7AutoInstruction1;
+          case 1:
+            return l10n.stage7AutoInstruction2;
+          default:
+            return l10n.stage7AutoInstruction3;
+        }
+      default:
+        return interactionHintFor(
+          context: context,
+          isWide: true,
+          stepIndex: safeStep,
+        );
     }
   }
 }
@@ -590,6 +668,14 @@ class StageStepper extends StatefulWidget {
   final int currentInstructionStep;
   final ValueChanged<int>? onInstructionStepChanged;
   final VoidCallback? onReplayCue;
+  final bool showAutoPlayButton;
+  final bool isAutoPlaying;
+  final bool isAutoMode;
+  final int? autoPlayCountdownSeconds;
+  final VoidCallback? onToggleAutoPlay;
+  final VoidCallback? onTextCrawlComplete;
+  final bool isTvLayout;
+  final bool showNarrativeCard;
 
   const StageStepper({
     super.key,
@@ -602,6 +688,14 @@ class StageStepper extends StatefulWidget {
     this.currentInstructionStep = 0,
     this.onInstructionStepChanged,
     this.onReplayCue,
+    this.showAutoPlayButton = false,
+    this.isAutoPlaying = false,
+    this.isAutoMode = false,
+    this.autoPlayCountdownSeconds,
+    this.onToggleAutoPlay,
+    this.onTextCrawlComplete,
+    this.isTvLayout = false,
+    this.showNarrativeCard = true,
   });
 
   @override
@@ -730,6 +824,30 @@ class _StageStepperState extends State<StageStepper> {
                   ),
                 ),
               ],
+              if (widget.showAutoPlayButton &&
+                  widget.onToggleAutoPlay != null) ...[
+                const SizedBox(width: 8),
+                Tooltip(
+                  message: context.l10n.autoPlayTooltip,
+                  child: widget.isAutoPlaying
+                      ? FilledButton.icon(
+                          icon: const Icon(Icons.pause, size: 16),
+                          label: Text(context.l10n.autoPlayPauseLabel),
+                          onPressed: widget.onToggleAutoPlay,
+                        )
+                      : FilledButton.tonalIcon(
+                          icon: const Icon(Icons.play_arrow, size: 16),
+                          label: Text(
+                            widget.autoPlayCountdownSeconds != null
+                                ? context.l10n.autoPlayStartingIn(
+                                    widget.autoPlayCountdownSeconds!,
+                                  )
+                                : context.l10n.autoPlayLabel,
+                          ),
+                          onPressed: widget.onToggleAutoPlay,
+                        ),
+                ),
+              ],
               const SizedBox(width: 8),
               Expanded(
                 child: SingleChildScrollView(
@@ -757,192 +875,308 @@ class _StageStepperState extends State<StageStepper> {
         ),
 
         // Narrative card with stage subtitle, main text explanation, and interactive action prompt
-        Card(
-          margin: const EdgeInsets.fromLTRB(10, 8, 10, 4),
-          elevation: 0,
-          color: theme.colorScheme.surfaceContainerHigh,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+        if (widget.showNarrativeCard)
+          StageNarrativeCard(
+            currentStageIndex: widget.currentStageIndex,
+            activeInstructionIndex: activeInstructionIndex,
+            isWide: wide,
+            isExpanded: _isExpanded,
+            onToggleExpanded: () {
+              setState(() {
+                _isExpanded = !_isExpanded;
+              });
+            },
+            onStepSelected: _setStepIndex,
+            onReplayCue: widget.onReplayCue,
+            isAutoPlaying: widget.isAutoPlaying,
+            isAutoMode: widget.isAutoMode,
+            onTextCrawlComplete: widget.onTextCrawlComplete,
+            isTvLayout: widget.isTvLayout,
           ),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxHeight: wide ? double.infinity : (_isExpanded ? 180 : 90),
-            ),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              child: Column(
+      ],
+    );
+  }
+}
+
+/// Narrative card displaying stage badge, subtitle, main explanation, and
+/// step-by-step instruction/auto-narration prompt.
+///
+/// Used both stacked below the toolbar in narrow/medium layouts and as a
+/// full-height 1/3-width side panel in wide/TV 3-column layouts.
+class StageNarrativeCard extends StatelessWidget {
+  final int currentStageIndex;
+  final int activeInstructionIndex;
+  final bool isWide;
+  final bool isExpanded;
+  final VoidCallback? onToggleExpanded;
+  final ValueChanged<int>? onStepSelected;
+  final VoidCallback? onReplayCue;
+  final bool isAutoPlaying;
+  final bool isAutoMode;
+  final VoidCallback? onTextCrawlComplete;
+  final bool isTvLayout;
+  final bool isSidePanel;
+
+  const StageNarrativeCard({
+    super.key,
+    required this.currentStageIndex,
+    required this.activeInstructionIndex,
+    required this.isWide,
+    this.isExpanded = true,
+    this.onToggleExpanded,
+    this.onStepSelected,
+    this.onReplayCue,
+    this.isAutoPlaying = false,
+    this.isAutoMode = false,
+    this.onTextCrawlComplete,
+    this.isTvLayout = false,
+    this.isSidePanel = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final stage = demoStages[currentStageIndex];
+    final int instructionCount = stage.instructions.length;
+    final int safeStep = activeInstructionIndex.clamp(
+      0,
+      math.max(0, instructionCount - 1),
+    );
+
+    final double subtitleFontSize = isSidePanel
+        ? (isTvLayout ? 17 : 15)
+        : 14;
+    final double descriptionFontSize = isSidePanel
+        ? (isTvLayout ? 15 : 14)
+        : 13;
+    final double hintFontSize = isSidePanel
+        ? (isTvLayout ? 14 : 13)
+        : (isTvLayout ? 14 : 12);
+
+    final String activeHint = isAutoMode
+        ? stage.autoInteractionHintFor(context: context, stepIndex: safeStep)
+        : stage.interactionHintFor(
+            context: context,
+            isWide: isWide,
+            stepIndex: safeStep,
+          );
+
+    // Pace scrolling & Auto-Play dwell to comfortable reading speed (~135 WPM).
+    // On step 0 of a stage, include the full description; on subsequent steps
+    // in the same stage, pace to the new step narration.
+    final String pacedText = safeStep == 0 && isExpanded
+        ? '${stage.descriptionFor(context: context, isWide: isWide)} $activeHint'
+        : activeHint;
+    final Duration readingDuration = DemoChoreographer.estimateReadingDuration(
+      pacedText,
+      minDuration: safeStep == 0
+          ? const Duration(seconds: 12)
+          : const Duration(seconds: 10),
+    );
+
+    final Widget scrollContent = AutoCrawlScrollView(
+      enabled: isAutoPlaying,
+      loop: false,
+      contentKey:
+          '${currentStageIndex}_${safeStep}_${isExpanded}_${isAutoMode}_$isSidePanel',
+      targetReadingDuration: readingDuration,
+      onCrawlComplete: onTextCrawlComplete,
+      padding: EdgeInsets.symmetric(
+        horizontal: isSidePanel ? 16 : 12,
+        vertical: isSidePanel ? 14 : 8,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          InkWell(
+            onTap: onToggleExpanded,
+            borderRadius: BorderRadius.circular(6),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2.0),
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
                 children: [
-                  InkWell(
-                    onTap: () {
-                      setState(() {
-                        _isExpanded = !_isExpanded;
-                      });
-                    },
-                    borderRadius: BorderRadius.circular(6),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2.0),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.primaryContainer,
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Text(
-                              context.l10n.stageIndicator(stage.number),
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                                color: theme.colorScheme.onPrimaryContainer,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              stage.subtitleFor(context: context, isWide: wide),
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
-                                color: theme.colorScheme.primary,
-                              ),
-                              softWrap: true,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          Tooltip(
-                            message: _isExpanded
-                                ? context.l10n.collapseMainTextTooltip
-                                : context.l10n.expandMainTextTooltip,
-                            child: Icon(
-                              _isExpanded
-                                  ? Icons.expand_less
-                                  : Icons.expand_more,
-                              size: 20,
-                              color: theme.colorScheme.primary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  if (_isExpanded) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      stage.descriptionFor(context: context, isWide: wide),
-                      style: const TextStyle(fontSize: 13, height: 1.35),
-                    ),
-                  ],
-                  const SizedBox(height: 6),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
+                      horizontal: 8,
+                      vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                      color: theme.colorScheme.primaryContainer,
                       borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                        color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                    ),
+                    child: Text(
+                      context.l10n.stageIndicator(stage.number),
+                      style: TextStyle(
+                        fontSize: isSidePanel ? 12 : 11,
+                        fontWeight: FontWeight.bold,
+                        color: theme.colorScheme.onPrimaryContainer,
                       ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.touch_app,
-                              size: 16,
-                              color: theme.colorScheme.primary,
-                            ),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                stage.interactionHintFor(
-                                  context: context,
-                                  isWide: wide,
-                                  stepIndex: activeInstructionIndex,
-                                ),
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
-                                  color: theme.colorScheme.primary,
-                                ),
-                              ),
-                            ),
-                            if (instructionCount > 1) ...[
-                              const SizedBox(width: 6),
-                              Text(
-                                '${activeInstructionIndex + 1}/$instructionCount',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                  color: theme.colorScheme.primary,
-                                ),
-                              ),
-                            ],
-                            if (widget.onReplayCue != null) ...[
-                              const SizedBox(width: 4),
-                              IconButton(
-                                padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(
-                                  minWidth: 24,
-                                  minHeight: 24,
-                                ),
-                                iconSize: 18,
-                                tooltip: context.l10n.replayAnimationCueTooltip,
-                                icon: const Icon(Icons.play_circle_outline),
-                                onPressed: widget.onReplayCue,
-                              ),
-                            ],
-                          ],
-                        ),
-                        if (instructionCount > 1) ...[
-                          const SizedBox(height: 4),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: List.generate(instructionCount, (dotIdx) {
-                              final bool isCurrent =
-                                  dotIdx == activeInstructionIndex;
-                              return GestureDetector(
-                                onTap: () => _setStepIndex(dotIdx),
-                                child: Container(
-                                  margin: const EdgeInsets.symmetric(
-                                    horizontal: 3.0,
-                                  ),
-                                  width: isCurrent ? 14.0 : 6.0,
-                                  height: 5.0,
-                                  decoration: BoxDecoration(
-                                    color: isCurrent
-                                        ? theme.colorScheme.primary
-                                        : theme.colorScheme.primary.withValues(
-                                            alpha: 0.3,
-                                          ),
-                                    borderRadius: BorderRadius.circular(2.5),
-                                  ),
-                                ),
-                              );
-                            }),
-                          ),
-                        ],
-                      ],
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      stage.subtitleFor(context: context, isWide: isWide),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: subtitleFontSize,
+                        color: theme.colorScheme.primary,
+                      ),
+                      softWrap: true,
                     ),
                   ),
+                  if (onToggleExpanded != null) ...[
+                    const SizedBox(width: 4),
+                    Tooltip(
+                      message: isExpanded
+                          ? context.l10n.collapseMainTextTooltip
+                          : context.l10n.expandMainTextTooltip,
+                      child: Icon(
+                        isExpanded ? Icons.expand_less : Icons.expand_more,
+                        size: 20,
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
           ),
-        ),
-      ],
+          if (isExpanded) ...[
+            SizedBox(height: isSidePanel ? 10 : 6),
+            Text(
+              stage.descriptionFor(context: context, isWide: isWide),
+              style: TextStyle(
+                fontSize: descriptionFontSize,
+                height: isSidePanel ? 1.45 : 1.35,
+              ),
+            ),
+          ],
+          SizedBox(height: isSidePanel ? 12 : 6),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primary.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(
+                color: theme.colorScheme.primary.withValues(alpha: 0.3),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2.0),
+                      child: Icon(
+                        isAutoMode ? Icons.smart_display : Icons.touch_app,
+                        size: 16,
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        isAutoMode
+                            ? stage.autoInteractionHintFor(
+                                context: context,
+                                stepIndex: safeStep,
+                              )
+                            : stage.interactionHintFor(
+                                context: context,
+                                isWide: isWide,
+                                stepIndex: safeStep,
+                              ),
+                        style: TextStyle(
+                          fontSize: hintFontSize,
+                          fontWeight: FontWeight.w500,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                    if (instructionCount > 1) ...[
+                      const SizedBox(width: 6),
+                      Text(
+                        '${safeStep + 1}/$instructionCount',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    ],
+                    if (onReplayCue != null && !isAutoMode) ...[
+                      const SizedBox(width: 4),
+                      IconButton(
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(
+                          minWidth: 24,
+                          minHeight: 24,
+                        ),
+                        iconSize: 18,
+                        tooltip: context.l10n.replayAnimationCueTooltip,
+                        icon: const Icon(Icons.play_circle_outline),
+                        onPressed: onReplayCue,
+                      ),
+                    ],
+                  ],
+                ),
+                if (instructionCount > 1) ...[
+                  const SizedBox(height: 6),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(instructionCount, (dotIdx) {
+                      final bool isCurrent = dotIdx == safeStep;
+                      return GestureDetector(
+                        onTap: onStepSelected != null
+                            ? () => onStepSelected!(dotIdx)
+                            : null,
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 3.0),
+                          width: isCurrent ? 14.0 : 6.0,
+                          height: 5.0,
+                          decoration: BoxDecoration(
+                            color: isCurrent
+                                ? theme.colorScheme.primary
+                                : theme.colorScheme.primary.withValues(
+                                    alpha: 0.3,
+                                  ),
+                            borderRadius: BorderRadius.circular(2.5),
+                          ),
+                        ),
+                      );
+                    }),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return Card(
+      margin: isSidePanel
+          ? const EdgeInsets.fromLTRB(10, 8, 6, 8)
+          : const EdgeInsets.fromLTRB(10, 8, 10, 4),
+      elevation: 0,
+      color: theme.colorScheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      child: isSidePanel
+          ? scrollContent
+          : ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: isTvLayout
+                    ? 140
+                    : (isWide ? double.infinity : (isExpanded ? 180 : 90)),
+              ),
+              child: scrollContent,
+            ),
     );
   }
 }

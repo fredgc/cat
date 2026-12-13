@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 
 import 'l10n/l10n_extension.dart';
 import 'main.dart';
+import 'services/tts_service.dart';
 import 'settings.dart';
 
 /// The root widget of the CAT Scan demonstration application.
@@ -24,8 +25,9 @@ import 'settings.dart';
 /// and [LocaleController] to update language.
 class CatApp extends StatefulWidget {
   final AppSettings? settings;
+  final TtsService? ttsService;
 
-  const CatApp({super.key, this.settings});
+  const CatApp({super.key, this.settings, this.ttsService});
 
   @override
   State<CatApp> createState() => _CatAppState();
@@ -86,7 +88,10 @@ class _CatAppState extends State<CatApp> {
               themeMode: _settings.themeMode,
               theme: _buildTheme(Brightness.light),
               darkTheme: _buildTheme(Brightness.dark),
-              home: CatScanHomePage(settings: _settings),
+              home: CatScanHomePage(
+                settings: _settings,
+                ttsService: widget.ttsService,
+              ),
             );
           },
         );
