@@ -18,6 +18,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/l10n_extension.dart';
+import '../platform_tv.dart';
+import 'auto_crawl_scroll_view.dart';
 
 /// Modal dialog displaying a localized markdown/HTML document.
 void showDocumentDialog(
@@ -64,6 +66,16 @@ void showDocumentDialog(
                 );
               }
               final formattedText = formatDocumentHtml(raw);
+              if (TvPlatform.isAndroidTv) {
+                return AutoCrawlScrollView(
+                  enabled: true,
+                  loop: true,
+                  child: Text(
+                    formattedText,
+                    style: const TextStyle(fontSize: 15, height: 1.5),
+                  ),
+                );
+              }
               return SingleChildScrollView(
                 child: SelectableText(
                   formattedText,
@@ -88,6 +100,7 @@ void showDocumentDialog(
               },
             ),
           FilledButton(
+            autofocus: TvPlatform.isAndroidTv,
             onPressed: () => Navigator.of(dialogContext).pop(),
             child: Text(context.l10n.close),
           ),
@@ -153,13 +166,17 @@ class AppAboutDialog extends StatelessWidget {
   const AppAboutDialog({super.key, this.version = ''});
 
   Future<void> _launchUrl(String url) async {
-    final uri = Uri.parse(url);
-    final launched = await launchUrl(
-      uri,
-      mode: LaunchMode.externalApplication,
-    );
-    if (!launched) {
-      await launchUrl(uri, mode: LaunchMode.platformDefault);
+    try {
+      final uri = Uri.parse(url);
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (!launched) {
+        await launchUrl(uri, mode: LaunchMode.platformDefault);
+      }
+    } catch (_) {
+      // Gracefully ignore when no browser activity exists (e.g. Android TV).
     }
   }
 
@@ -247,18 +264,20 @@ class AppAboutDialog extends StatelessWidget {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  OutlinedButton.icon(
-                    icon: const Icon(Icons.code, size: 14),
-                    label: Text(context.l10n.githubButton),
-                    onPressed: () =>
-                        _launchUrl('https://github.com/fredgc/cat'),
-                  ),
-                  OutlinedButton.icon(
-                    icon: const Icon(Icons.bug_report_outlined, size: 14),
-                    label: Text(context.l10n.issuesButton),
-                    onPressed: () =>
-                        _launchUrl('https://github.com/fredgc/cat/issues'),
-                  ),
+                  if (!TvPlatform.isAndroidTv) ...[
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.code, size: 14),
+                      label: Text(context.l10n.githubButton),
+                      onPressed: () =>
+                          _launchUrl('https://github.com/fredgc/cat'),
+                    ),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.bug_report_outlined, size: 14),
+                      label: Text(context.l10n.issuesButton),
+                      onPressed: () =>
+                          _launchUrl('https://github.com/fredgc/cat/issues'),
+                    ),
+                  ],
                   OutlinedButton.icon(
                     icon: const Icon(Icons.privacy_tip_outlined, size: 14),
                     label: Text(context.l10n.privacyPolicyButton),
@@ -274,11 +293,12 @@ class AppAboutDialog extends StatelessWidget {
                     label: Text(context.l10n.moreInfoButton),
                     onPressed: () => _openMoreInfo(context),
                   ),
-                  OutlinedButton.icon(
-                    icon: const Icon(Icons.public, size: 14),
-                    label: Text(context.l10n.websiteButton),
-                    onPressed: () => _launchUrl('https://www.gchouse.org'),
-                  ),
+                  if (!TvPlatform.isAndroidTv)
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.public, size: 14),
+                      label: Text(context.l10n.websiteButton),
+                      onPressed: () => _launchUrl('https://www.gchouse.org'),
+                    ),
                 ],
               ),
             ],

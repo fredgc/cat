@@ -589,4 +589,108 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get websiteButton => 'www.gchouse.org';
+
+  @override
+  String get showAutoPlayTitle => 'Mostrar botón de reproducción automática';
+
+  @override
+  String get showAutoPlaySubtitle =>
+      'Mostrar el control de reproducción automática para una presentación sin manos';
+
+  @override
+  String get autoPlayLabel => 'Auto-Play';
+
+  @override
+  String get autoPlayPauseLabel => 'Pausa';
+
+  @override
+  String get autoPlayTooltip => 'Alternar presentación automática sin manos';
+
+  @override
+  String autoPlayStartingIn(int seconds) {
+    return 'Auto-Play en $seconds s';
+  }
+
+  @override
+  String get stage1AutoInstruction1 =>
+      'Resumen de la tomografía axial computarizada y cómo las integrales de línea de rayos X codifican el interior.';
+
+  @override
+  String get stage2AutoInstruction1 =>
+      'Paso 1 de 3: Al seleccionar un punto (r, θ) en el sinograma se muestra la recta x·cos(θ) + y·sin(θ) = r y su normal.';
+
+  @override
+  String get stage2AutoInstruction2 =>
+      'Paso 2 de 3: Al recorrer la distancia radial r (-1 a 1) en el sinograma, la recta se traslada en el espacio del objeto.';
+
+  @override
+  String get stage2AutoInstruction3 =>
+      'Paso 3 de 3: Al recorrer el ángulo θ (0 a 2π) en el sinograma, la recta gira en el espacio del objeto.';
+
+  @override
+  String get stage3AutoInstruction1 =>
+      'Paso 1 de 3: Al mover el punto de prueba (x, y) en el espacio del objeto se traza su curva sinusoidal dual en el sinograma.';
+
+  @override
+  String get stage3AutoInstruction2 =>
+      'Paso 2 de 3: Al variar el ángulo constante θ se muestra una familia de rayos X paralelos para todo r.';
+
+  @override
+  String get stage3AutoInstruction3 =>
+      'Paso 3 de 3: Al variar la distancia radial constante r se muestran rectas tangentes a un círculo de radio |r|.';
+
+  @override
+  String get stage4AutoInstruction1 =>
+      'Paso 1 de 2: Al mover el disco fantasma rojo en el espacio del objeto se reposiciona la estructura interna.';
+
+  @override
+  String get stage4AutoInstruction2 =>
+      'Paso 2 de 2: Observe cómo la sombra 2D del sinograma cambia en amplitud y fase al moverse el fantasma.';
+
+  @override
+  String get stage5AutoInstruction1 =>
+      'Paso 1 de 4: Al mover el punto de prueba dentro y fuera del disco fantasma, la integral de retroproyección sube dentro y baja fuera.';
+
+  @override
+  String get stage5AutoInstruction2 =>
+      'Paso 2 de 4: Al recorrer un solo rayo X en el sinograma se destaca la intensidad de absorción a lo largo de ese rayo.';
+
+  @override
+  String get stage5AutoInstruction3 =>
+      'Paso 3 de 4: Una familia paralela de rayos X a ángulo fijo θ traza el perfil de proyección 1D (curva cian).';
+
+  @override
+  String get stage5AutoInstruction4 =>
+      'Paso 4 de 4: Al barrer la familia paralela de rayos X por todos los ángulos θ se anima el perfil de proyección 1D.';
+
+  @override
+  String get stage6AutoInstruction1 =>
+      'Paso 1 de 3: La curva naranja muestra la proyección filtrada con lóbulos laterales negativos que cancelan el desenfoque.';
+
+  @override
+  String get stage6AutoInstruction2 =>
+      'Paso 2 de 3: Al barrer las proyecciones filtradas por todos los ángulos θ se observa el realce de bordes siguiendo al fantasma.';
+
+  @override
+  String get stage6AutoInstruction3 =>
+      'Paso 3 de 3: Al sondear dentro y fuera del fantasma, la retroproyección filtrada reconstruye ≈ 1.0 dentro y ≈ 0.0 fuera.';
+
+  @override
+  String get stage7AutoInstruction1 =>
+      'Paso 1 de 3: Agregar múltiples discos fantasma demuestra cómo se construyen escenas internas complejas.';
+
+  @override
+  String get stage7AutoInstruction2 =>
+      'Paso 2 de 3: Al mover un disco fantasma se ve cómo cada disco suma linealmente su propia banda sinusoidal al sinograma.';
+
+  @override
+  String get stage7AutoInstruction3 =>
+      'Paso 3 de 3: Al sondear la escena con retroproyección filtrada se reconstruye la densidad interna de cada disco.';
+
+  @override
+  String get readAloudTitle => 'Leer narración en voz alta';
+
+  @override
+  String get readAloudSubtitle =>
+      'Usar texto a voz del dispositivo para leer etapas y pasos';
 }

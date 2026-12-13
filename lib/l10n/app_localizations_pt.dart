@@ -586,4 +586,108 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get websiteButton => 'www.gchouse.org';
+
+  @override
+  String get showAutoPlayTitle => 'Mostrar botão de reprodução automática';
+
+  @override
+  String get showAutoPlaySubtitle =>
+      'Exibir alternância de reprodução automática para apresentação sem as mãos';
+
+  @override
+  String get autoPlayLabel => 'Auto-Play';
+
+  @override
+  String get autoPlayPauseLabel => 'Pausar';
+
+  @override
+  String get autoPlayTooltip => 'Alternar apresentação automática sem as mãos';
+
+  @override
+  String autoPlayStartingIn(int seconds) {
+    return 'Auto-Play em $seconds s';
+  }
+
+  @override
+  String get stage1AutoInstruction1 =>
+      'Visão geral da Tomografia Axial Computadorizada e como integrais de linha de raios X codificam o interior.';
+
+  @override
+  String get stage2AutoInstruction1 =>
+      'Passo 1 de 3: Selecionar um ponto (r, θ) no sinograma mostra a reta x·cos(θ) + y·sin(θ) = r e sua normal.';
+
+  @override
+  String get stage2AutoInstruction2 =>
+      'Passo 2 de 3: Varrer a distância radial r (-1 a 1) no sinograma translada a reta no espaço do objeto.';
+
+  @override
+  String get stage2AutoInstruction3 =>
+      'Passo 3 de 3: Varrer o ângulo θ (0 a 2π) no sinograma gira a reta no espaço do objeto.';
+
+  @override
+  String get stage3AutoInstruction1 =>
+      'Passo 1 de 3: Mover o ponto de sonda (x, y) no espaço do objeto traça sua curva senoidal dual no sinograma.';
+
+  @override
+  String get stage3AutoInstruction2 =>
+      'Passo 2 de 3: Varrer um ângulo constante θ exibe uma família de raios X paralelos para todos os r.';
+
+  @override
+  String get stage3AutoInstruction3 =>
+      'Passo 3 de 3: Varrer uma distância radial constante r exibe retas tangentes a um círculo de raio |r|.';
+
+  @override
+  String get stage4AutoInstruction1 =>
+      'Passo 1 de 2: Mover o disco fantasma vermelho no espaço do objeto reposiciona a estrutura interna.';
+
+  @override
+  String get stage4AutoInstruction2 =>
+      'Passo 2 de 2: Observe a sombra 2D do sinograma mudar de amplitude e fase conforme o fantasma se move.';
+
+  @override
+  String get stage5AutoInstruction1 =>
+      'Passo 1 de 4: Mover a sonda para dentro e fora do disco mostra a integral de retroprojeção subir dentro e cair fora.';
+
+  @override
+  String get stage5AutoInstruction2 =>
+      'Passo 2 de 4: Varrer um único raio X no sinograma destaca a intensidade de absorção ao longo desse raio.';
+
+  @override
+  String get stage5AutoInstruction3 =>
+      'Passo 3 de 4: Uma família paralela de raios X em ângulo fixo θ traça o perfil de projeção 1D (curva ciano).';
+
+  @override
+  String get stage5AutoInstruction4 =>
+      'Passo 4 de 4: Varrer a família paralela de raios X por todos os ângulos θ anima o perfil de projeção 1D.';
+
+  @override
+  String get stage6AutoInstruction1 =>
+      'Passo 1 de 3: A curva laranja mostra a projeção filtrada com lobos laterais negativos que cancelam o desfoque.';
+
+  @override
+  String get stage6AutoInstruction2 =>
+      'Passo 2 de 3: Varrer as projeções filtradas por todos os ângulos θ mostra a nitidez de bordas acompanhando o fantasma.';
+
+  @override
+  String get stage6AutoInstruction3 =>
+      'Passo 3 de 3: A retroprojeção filtrada reconstrói ≈ 1,0 dentro do fantasma e ≈ 0,0 fora.';
+
+  @override
+  String get stage7AutoInstruction1 =>
+      'Passo 1 de 3: Adicionar múltiplos discos fantasma demonstra como cenas internas complexas são construídas.';
+
+  @override
+  String get stage7AutoInstruction2 =>
+      'Passo 2 de 3: Mover um disco mostra como cada banda senoidal se soma linearmente no sinograma.';
+
+  @override
+  String get stage7AutoInstruction3 =>
+      'Passo 3 de 3: A retroprojeção filtrada reconstrói a densidade interna de cada disco.';
+
+  @override
+  String get readAloudTitle => 'Ler narração em voz alta';
+
+  @override
+  String get readAloudSubtitle =>
+      'Usar conversão de texto em fala do dispositivo para ler etapas e passos';
 }

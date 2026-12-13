@@ -84,8 +84,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -93,9 +92,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1093,6 +1090,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'www.gchouse.org'**
   String get websiteButton;
+
+  /// Settings switch title for showing the Auto-Play toggle button
+  ///
+  /// In en, this message translates to:
+  /// **'Show Auto-Play button'**
+  String get showAutoPlayTitle;
+
+  /// Settings switch subtitle for showing the Auto-Play toggle button
+  ///
+  /// In en, this message translates to:
+  /// **'Show an Auto-Play toggle for hands-free animated presentation'**
+  String get showAutoPlaySubtitle;
+
+  /// Button label to start hands-free Auto-Play presentation
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-Play'**
+  String get autoPlayLabel;
+
+  /// Button label to pause hands-free Auto-Play presentation
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get autoPlayPauseLabel;
+
+  /// Tooltip for the Auto-Play toggle button
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle hands-free Auto-Play presentation'**
+  String get autoPlayTooltip;
+
+  /// Countdown shown on Android TV before Auto-Play starts automatically
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-Play in {seconds}s'**
+  String autoPlayStartingIn(int seconds);
+
+  /// Auto-play narration for Stage 1 Step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Overview of Computed Axial Tomography and how X-ray line integrals encode interior structure.'**
+  String get stage1AutoInstruction1;
+
+  /// Auto-play narration for Stage 2 Step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 3: Selecting a point (r, θ) in the Sinogram displays the corresponding line x·cos(θ) + y·sin(θ) = r and its normal.'**
+  String get stage2AutoInstruction1;
+
+  /// Auto-play narration for Stage 2 Step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 3: Sweeping radial distance r (-1 to 1) in the Sinogram translates the line across Object Space.'**
+  String get stage2AutoInstruction2;
+
+  /// Auto-play narration for Stage 2 Step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Step 3 of 3: Sweeping angle θ (0 to 2π) in the Sinogram rotates the line around Object Space.'**
+  String get stage2AutoInstruction3;
+
+  /// Auto-play narration for Stage 3 Step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 3: Moving the probe point (x, y) in Object Space traces its changing sinusoidal dual curve in the Sinogram.'**
+  String get stage3AutoInstruction1;
+
+  /// Auto-play narration for Stage 3 Step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 3: Sweeping constant angle θ displays a family of parallel X-ray lines across all r.'**
+  String get stage3AutoInstruction2;
+
+  /// Auto-play narration for Stage 3 Step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Step 3 of 3: Sweeping constant radial distance r displays lines tangent to a concentric circle of radius |r|.'**
+  String get stage3AutoInstruction3;
+
+  /// Auto-play narration for Stage 4 Step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 2: Moving the red phantom disk across Object Space repositions the interior object.'**
+  String get stage4AutoInstruction1;
+
+  /// Auto-play narration for Stage 4 Step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 2: Watch the 2D sinogram shadow shift in amplitude and phase as the phantom moves.'**
+  String get stage4AutoInstruction2;
+
+  /// Auto-play narration for Stage 5 Step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 4: Moving the probe point into and out of the phantom disk shows the backprojection integral rise inside and drop outside.'**
+  String get stage5AutoInstruction1;
+
+  /// Auto-play narration for Stage 5 Step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 4: Sweeping a single X-ray ray across the Sinogram highlights absorption intensity along that ray.'**
+  String get stage5AutoInstruction2;
+
+  /// Auto-play narration for Stage 5 Step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Step 3 of 4: Viewing a parallel family of X-rays at fixed angle θ plots the 1D projection profile (cyan curve).'**
+  String get stage5AutoInstruction3;
+
+  /// Auto-play narration for Stage 5 Step 4
+  ///
+  /// In en, this message translates to:
+  /// **'Step 4 of 4: Sweeping the parallel X-ray family across all angles θ animates the live 1D projection profile.'**
+  String get stage5AutoInstruction4;
+
+  /// Auto-play narration for Stage 6 Step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 3: The orange curve shows the ramp-filtered projection with sharp negative side lobes that cancel blur.'**
+  String get stage6AutoInstruction1;
+
+  /// Auto-play narration for Stage 6 Step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 3: Sweeping the filtered parallel projections across all angles θ shows how edge sharpening tracks the phantom.'**
+  String get stage6AutoInstruction2;
+
+  /// Auto-play narration for Stage 6 Step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Step 3 of 3: Probing inside and outside the phantom shows filtered backprojection reconstructing ≈ 1.0 inside and ≈ 0.0 outside.'**
+  String get stage6AutoInstruction3;
+
+  /// Auto-play narration for Stage 7 Step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 3: Adding multiple phantom disks demonstrates how complex interior scenes are built.'**
+  String get stage7AutoInstruction1;
+
+  /// Auto-play narration for Stage 7 Step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 3: Moving a phantom disk shows how each disk adds its own sinusoidal band linearly to the Sinogram.'**
+  String get stage7AutoInstruction2;
+
+  /// Auto-play narration for Stage 7 Step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Step 3 of 3: Probing the multi-phantom scene with Filtered Backprojection reconstructs each disk\'s interior density.'**
+  String get stage7AutoInstruction3;
+
+  /// Settings switch title for enabling Text-to-Speech narration
+  ///
+  /// In en, this message translates to:
+  /// **'Read narration aloud'**
+  String get readAloudTitle;
+
+  /// Settings switch subtitle for enabling Text-to-Speech narration
+  ///
+  /// In en, this message translates to:
+  /// **'Use device Text-to-Speech to read stage text and step descriptions'**
+  String get readAloudSubtitle;
 }
 
 class _AppLocalizationsDelegate

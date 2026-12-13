@@ -1,12 +1,12 @@
 {
-    "name": "cat",
-    "short_name": "cat",
+    "name": "CAT Scan Demonstration",
+    "short_name": "CAT Scan",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#000000",
     "theme_color": "#1e88e5",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "description": "Interactive educational demonstration of Computed Axial Tomography (CAT / CT scans), the Radon Transform, sinogram duality, and Frank Natterer's Filtered Backprojection.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

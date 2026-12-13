@@ -17,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'color.dart';
 import 'l10n/l10n_extension.dart';
+import 'platform_tv.dart';
 
 /// Manages persistent user preferences using [SharedPreferences].
 class AppSettings extends ChangeNotifier {
@@ -24,11 +25,15 @@ class AppSettings extends ChangeNotifier {
   static const String _keyColormap = 'cat_colormap';
   static const String _keyResolution = 'cat_grid_resolution';
   static const String _keyShowGuides = 'cat_show_guides';
+  static const String _keyShowAutoPlayButton = 'cat_show_auto_play_button';
+  static const String _keyReadAloud = 'cat_read_aloud';
 
   ThemeMode _themeMode = ThemeMode.dark;
   AppColormap _colormap = AppColormap.classic;
   int _resolution = 50; // P = Q = 50 by default (100x100 grid)
   bool _showGuides = true;
+  bool _showAutoPlayButton = TvPlatform.isAndroidTv;
+  bool _readAloud = false;
 
   AppSettings() {
     loadPreferences();
@@ -40,6 +45,8 @@ class AppSettings extends ChangeNotifier {
   int get p => _resolution;
   int get q => _resolution;
   bool get showGuides => _showGuides;
+  bool get showAutoPlayButton => _showAutoPlayButton;
+  bool get readAloud => _readAloud;
 
   /// Loads preferences asynchronously from [SharedPreferences].
   Future<void> loadPreferences() async {
@@ -83,6 +90,22 @@ class AppSettings extends ChangeNotifier {
       if (guidesVal != null) {
         if (_showGuides != guidesVal) {
           _showGuides = guidesVal;
+          changed = true;
+        }
+      }
+
+      final autoPlayBtnVal = prefs.getBool(_keyShowAutoPlayButton);
+      if (autoPlayBtnVal != null) {
+        if (_showAutoPlayButton != autoPlayBtnVal) {
+          _showAutoPlayButton = autoPlayBtnVal;
+          changed = true;
+        }
+      }
+
+      final readAloudVal = prefs.getBool(_keyReadAloud);
+      if (readAloudVal != null) {
+        if (_readAloud != readAloudVal) {
+          _readAloud = readAloudVal;
           changed = true;
         }
       }
@@ -143,12 +166,38 @@ class AppSettings extends ChangeNotifier {
     }
   }
 
+  /// Toggles visibility of the Auto-Play presentation button.
+  Future<void> setShowAutoPlayButton(bool show) async {
+    if (_showAutoPlayButton != show) {
+      _showAutoPlayButton = show;
+      notifyListeners();
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool(_keyShowAutoPlayButton, show);
+      } catch (_) {}
+    }
+  }
+
+  /// Toggles Text-to-Speech narration of stage and step descriptions.
+  Future<void> setReadAloud(bool enabled) async {
+    if (_readAloud != enabled) {
+      _readAloud = enabled;
+      notifyListeners();
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool(_keyReadAloud, enabled);
+      } catch (_) {}
+    }
+  }
+
   /// Resets all preferences back to default values.
   Future<void> resetDefaults() async {
     _themeMode = ThemeMode.dark;
     _colormap = AppColormap.classic;
     _resolution = 50;
     _showGuides = true;
+    _showAutoPlayButton = TvPlatform.isAndroidTv;
+    _readAloud = false;
     notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -156,6 +205,8 @@ class AppSettings extends ChangeNotifier {
       await prefs.remove(_keyColormap);
       await prefs.remove(_keyResolution);
       await prefs.remove(_keyShowGuides);
+      await prefs.remove(_keyShowAutoPlayButton);
+      await prefs.remove(_keyReadAloud);
     } catch (_) {}
   }
 }
@@ -298,6 +349,24 @@ class SettingsDialog extends StatelessWidget {
                     subtitle: Text(context.l10n.showGuidesSubtitle),
                     value: settings.showGuides,
                     onChanged: (val) => settings.setShowGuides(val),
+                  ),
+
+                  // Auto-Play Button Visibility Toggle
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(context.l10n.showAutoPlayTitle),
+                    subtitle: Text(context.l10n.showAutoPlaySubtitle),
+                    value: settings.showAutoPlayButton,
+                    onChanged: (val) => settings.setShowAutoPlayButton(val),
+                  ),
+
+                  // Read Narration Aloud (TTS) Toggle
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(context.l10n.readAloudTitle),
+                    subtitle: Text(context.l10n.readAloudSubtitle),
+                    value: settings.readAloud,
+                    onChanged: (val) => settings.setReadAloud(val),
                   ),
                 ],
               ),

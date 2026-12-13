@@ -564,4 +564,97 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get websiteButton => 'www.gchouse.org';
+
+  @override
+  String get showAutoPlayTitle => '显示自动播放按钮';
+
+  @override
+  String get showAutoPlaySubtitle => '显示用于免手动动画演示的自动播放开关';
+
+  @override
+  String get autoPlayLabel => '自动播放';
+
+  @override
+  String get autoPlayPauseLabel => '暂停';
+
+  @override
+  String get autoPlayTooltip => '切换免手动自动播放演示';
+
+  @override
+  String autoPlayStartingIn(int seconds) {
+    return '$seconds 秒后自动播放';
+  }
+
+  @override
+  String get stage1AutoInstruction1 => '计算机轴向断层扫描（CAT扫描）概述以及X射线线积分如何编码内部结构。';
+
+  @override
+  String get stage2AutoInstruction1 =>
+      '第 1/3 步：在正弦图中选择点 (r, θ) 会显示对应的直线 x·cos(θ) + y·sin(θ) = r 及其法线。';
+
+  @override
+  String get stage2AutoInstruction2 =>
+      '第 2/3 步：在正弦图中扫描径向距离 r（-1 到 1）会使物体空间中的直线平移。';
+
+  @override
+  String get stage2AutoInstruction3 =>
+      '第 3/3 步：在正弦图中扫描角度 θ（0 到 2π）会使物体空间中的直线旋转。';
+
+  @override
+  String get stage3AutoInstruction1 =>
+      '第 1/3 步：在物体空间移动探测点 (x, y) 会在正弦图中绘出其对应的正弦对偶曲线。';
+
+  @override
+  String get stage3AutoInstruction2 => '第 2/3 步：扫描恒定角度 θ 显示覆盖所有 r 的平行 X 射线簇。';
+
+  @override
+  String get stage3AutoInstruction3 =>
+      '第 3/3 步：扫描恒定径向距离 r 显示与半径为 |r| 的同心圆相切的直线簇。';
+
+  @override
+  String get stage4AutoInstruction1 => '第 1/2 步：在物体空间移动红色体模圆盘以重新定位内部结构。';
+
+  @override
+  String get stage4AutoInstruction2 => '第 2/2 步：观察二维正弦图阴影随体模移动在振幅和相位上的变化。';
+
+  @override
+  String get stage5AutoInstruction1 =>
+      '第 1/4 步：将探测点移入和移出体模圆盘，可以看到反投影积分在内部升高、在外部降低。';
+
+  @override
+  String get stage5AutoInstruction2 => '第 2/4 步：在正弦图中扫描单条 X 射线会突出显示沿该射线的吸收强度。';
+
+  @override
+  String get stage5AutoInstruction3 =>
+      '第 3/4 步：在固定角度 θ 查看平行 X 射线簇会绘制一维投影剖面（青色曲线）。';
+
+  @override
+  String get stage5AutoInstruction4 =>
+      '第 4/4 步：在所有角度 θ 上扫描平行 X 射线簇会实时动画展示一维投影剖面。';
+
+  @override
+  String get stage6AutoInstruction1 => '第 1/3 步：橙色曲线显示经过斜坡滤波的投影，其尖锐的负旁瓣可消除模糊。';
+
+  @override
+  String get stage6AutoInstruction2 =>
+      '第 2/3 步：在所有角度 θ 上扫描滤波后的平行投影，展示边缘锐化如何跟踪体模。';
+
+  @override
+  String get stage6AutoInstruction3 =>
+      '第 3/3 步：探测体模内外可看到滤波反投影精确重建：内部 ≈ 1.0，外部 ≈ 0.0。';
+
+  @override
+  String get stage7AutoInstruction1 => '第 1/3 步：添加多个体模圆盘以展示复杂内部场景的构建方式。';
+
+  @override
+  String get stage7AutoInstruction2 => '第 2/3 步：移动体模圆盘可看到每个圆盘的正弦带在正弦图中线性叠加。';
+
+  @override
+  String get stage7AutoInstruction3 => '第 3/3 步：使用滤波反投影探测多体模场景可重建每个圆盘的内部密度。';
+
+  @override
+  String get readAloudTitle => '朗读解说文本';
+
+  @override
+  String get readAloudSubtitle => '使用设备文字转语音朗读阶段说明和步骤描述';
 }
